@@ -71,12 +71,12 @@ func TestParsePOVGetResponse(t *testing.T) {
 }
 
 func TestPOVForbiddenPair(t *testing.T) {
-	for _, s := range []string{"BTC-USDT", "USDC-USDT"} {
+	for _, s := range []string{"USDC-USDT"} {
 		if !povForbiddenPair(s) {
 			t.Errorf("%s harus terlarang", s)
 		}
 	}
-	for _, s := range []string{"ETH-USDT", "eth-usdt", "SOL-USDT", "DOGE-USDT", "XAUT-USDT"} {
+	for _, s := range []string{"BTC-USDT", "ETH-USDT", "eth-usdt", "SOL-USDT", "DOGE-USDT", "XAUT-USDT"} {
 		if povForbiddenPair(s) {
 			t.Errorf("%s tidak boleh terlarang", s)
 		}

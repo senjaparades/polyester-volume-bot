@@ -55,14 +55,14 @@ export MAX_CYCLES="0"
 # 23:07-23:11 WIB); BTC yatim 0,010065 tetap dicoba dijual berkala oleh
 # relist yatim dan akan terjual begitu pair dibuka lagi. Masukkan BTC
 # lagi sesudah fix Minggu terverifikasi pair tidak cancel-only.
-export PAIRS="ETH-USDT,DOGE-USDT,SOL-USDT,XRP-USDT,BNB-USDT,WLD-USDT,LTC-USDT,BONK-USDT,AVAX-USDT,ZEC-USDT,HYPE-USDT,POL-USDT,ARB-USDT,ETC-USDT,TRX-USDT,XAUT-USDT"
+# DWI 2026-12-22 23:09 WIB: "Masukkan BTC sekarang" (mode volume).
+export PAIRS="BTC-USDT,ETH-USDT,DOGE-USDT,SOL-USDT,XRP-USDT,BNB-USDT,WLD-USDT,LTC-USDT,BONK-USDT,AVAX-USDT,ZEC-USDT,HYPE-USDT,POL-USDT,ARB-USDT,ETC-USDT,TRX-USDT,XAUT-USDT"
 # DWI 2026-12-17 15:13 WIB: nyalakan lagi TANPA ETH, modal kecil dari
 # USDT available (~124,96) + claim harian; reserved ghost-fill TIDAK
 # dihitung modal (freeQuoteBalance memakai Available, per-slot dijepit
 # ke available*FUNDS_FACTOR/nStart). Guard keras: ETH tidak boleh masuk.
 case ",$PAIRS," in
-  *,BTC-USDT,*) echo "PAIRS mengandung BTC-USDT (cancel-only s.d. Minggu 2026-12-20), menolak start" >&2; exit 1 ;;
-  *,USDC-USDT,*) echo "PAIRS mengandung USDC-USDT (cancel-only s.d. Minggu 2026-12-20), menolak start" >&2; exit 1 ;;
+  *,USDC-USDT,*) echo "PAIRS mengandung USDC-USDT (stablecoin, fee pasti rugi), menolak start" >&2; exit 1 ;;
 esac
 # Circuit breaker ghost-fill: buy filled tanpa kredit saldo base dalam
 # 30 detik -> pair di-blacklist untuk sisa umur proses (breaker.go).

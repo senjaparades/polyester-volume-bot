@@ -17,7 +17,7 @@ package main
 //
 // Isi parsial aman: qty terisi (executedQty) dikembalikan apa adanya dan
 // pemanggil hanya menjual qty itu; verifyBuyCredit di runSlot tetap menjaga
-// ghost-fill. Pair terlarang ETH/BTC/USDC ditolak di sini juga (pertahanan
+// ghost-fill. Pair terlarang USDC ditolak di sini juga (pertahanan
 // berlapis di atas guard PAIRS di run-bot.sh).
 
 import (
@@ -91,13 +91,13 @@ func loadPOVConfig() povConfig {
 	return povConfigFromEnv(os.Getenv)
 }
 
-// povForbiddenPair: pair yang tidak boleh dibeli bot (ETH ghost-fill
-// 2026-12-17, BTC/USDC cancel-only). Guard utama di run-bot.sh; ini lapis
-// kedua khusus jalur POV.
+// povForbiddenPair: pair yang tidak boleh dibeli bot (USDC stablecoin,
+// fee pasti rugi; BTC dimasukkan lagi atas keputusan DWI 2026-12-22).
+// Guard utama di run-bot.sh; ini lapis kedua khusus jalur POV.
 func povForbiddenPair(symbol string) bool {
 	base := strings.ToUpper(strings.TrimSpace(strings.SplitN(symbol, "-", 2)[0]))
 	switch base {
-	case "BTC", "USDC":
+	case "USDC":
 		return true
 	}
 	return false
