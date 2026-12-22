@@ -1,0 +1,25 @@
+# Binary hasil build
+polyester-slot-bot-linux
+polyester-slot-bot.exe
+claimdaily
+*.exe
+
+# Secret dan kredensial, jangan pernah commit
+secrets.ps1
+secrets*.ps1
+*.env
+.env
+proxy.env
+*secret*
+*private*key*
+*.pem
+*.key
+
+# Log dan data jalan
+*.log
+bot.log
+
+# Backup
+*.bak
+*.bak-*
+_archive/
